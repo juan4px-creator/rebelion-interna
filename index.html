@@ -2,10 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; media-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rebelión Interna</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<meta name="theme-color" content="#141a30">
 <meta name="claude:search" content="Juego de estrategia política e intriga por turnos en español. El jugador gobierna un reino, responde a las peticiones de sus generales y afronta las consecuencias hasta llegar a un desenlace.">
 <style>
 :root{--bg:#141a30;--card:#1e2642;--ink:#e8e6df;--mut:#b4bacd;--red:#e0697a;--gold:#d5b35a;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -494,6 +497,7 @@ function cargar(){
  const t=setInterval(()=>{v+=4;$('barra').value=v;$('frase').textContent=frases[Math.min(2,Math.floor(v/34))];if(v>=100){clearInterval(t);menu()}},60);
 }
 pintar();cargar();
+if('serviceWorker' in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
